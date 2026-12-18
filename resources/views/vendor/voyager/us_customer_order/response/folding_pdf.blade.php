@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Print247.us</title>
+    <meta  charset="utf-8">
+    <meta  http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <link rel="icon" href="{{asset('images/icon247.png')}}" type="image/gif" >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+<style>
+
+    .container-fluid {
+        width: 650px;
+        padding-right: 10px;
+        padding-left: 10px;
+        margin-right: 0px;
+        margin-left: 0px;
+    }.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+         padding: 8px;
+         line-height: 0.8;
+         vertical-align: top;
+         border-top: none;
+     }
+
+    .row>[class*=col-] {
+        margin-bottom: 0px!important;
+    }.table>thead>tr>th {
+         border-color: #eaeaea;
+         /*background: #0a568c;*/
+         background-color:  rgb(10, 86, 140)!important;-webkit-print-color-adjust: exact;
+         color: white!important;
+         color: white;
+     }b, optgroup, strong {
+          font-weight: bold;
+      }hr {
+           margin-top: 0px;
+           margin-bottom: 0px;
+           border: 0;
+           border-top: 1px solid #000;
+       }label img {
+            height: 270px;
+            width: 270px;
+            transition-duration: 0.2s;
+            transform-origin: 50% 50%;
+            filter: contrast(100%);
+
+        }
+</style>
+<style>
+    .form-control1 {
+        display: block;
+
+        height: 34px;
+        padding: 9px 1px 1px 14px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: white;
+        /*background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;*/
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        border-right: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+    .form-control12 {
+        display: block;
+
+        height: 34px;
+        /*padding: 9px 1px 1px 14px;*/
+        /*padding: .375rem .75rem;*/
+        font-size: 2rem;
+        line-height: 1;
+        color: #495057;
+        background-color: white;
+        /*background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;*/
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        border-right: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+    .form-control1a {
+        display: block;
+
+        height: 34px;
+        padding: 9px 1px 1px 14px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: white;
+        /*background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;*/
+        background-clip: padding-box;
+        border: 2px solid;
+        /*border-bottom: 0px;*/
+        border-right: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .form-control2 {
+        display: block;
+
+        height: 34px;
+        padding: 5px 1px 1px 14px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        border-right: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .order_detail {
+        margin-top: -4px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .form-controlchk {
+        display: block;
+
+        height: 34px;
+        padding: 3px 1px 1px 4px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        border-right: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .form-control-fullcol {
+        display: block;
+
+        height: 34px;
+        padding: 9px 1px 1px 3px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        /*border-right: 0px;*/
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .form-control-last {
+        display: block;
+
+        height: 34px;
+        padding: 9px 1px 1px 14px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .form-control-last1 {
+        display: block;
+
+        height: 34px;
+        padding: 5px 1px 1px 14px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .form-control-bottom {
+        display: block;
+
+        height: 34px;
+        padding: 3px 1px 1px 3px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        /*border-bottom: 0px;*/
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .form-control-bottom2 {
+        display: block;
+
+        height: 201px;
+        padding: 3px 1px 1px 3px;
+        /*padding: .375rem .75rem;*/
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 2px solid;
+        /*border-bottom: 0px;*/
+        /*border-radius: .25rem;*/
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .textfont {
+        font-size: 15px;
+        margin: 0px;
+        font-weight: 700;
+    }
+
+    .textfontchk {
+        font-size: 9px;
+        margin: 0px;
+        font-weight: 700;
+    }
+
+    .textfontchk12 {
+        font-size: 12px;
+        margin: 0px;
+        font-weight: 700;
+    }
+    .textfontremark {
+        padding: 9px 5px 2px 3px;
+        font-size: 11px;
+        margin: 0px;
+        font-weight: 700;
+    }
+
+    .textfontremarknew {
+        padding: 0px;
+        font-size: 11px;
+        margin: 0px;
+        font-weight: 700;
+    }
+
+    .simplefont {
+        font-weight: bold;
+    }
+
+    .textfontchk1 {
+        font-size: 18px;
+        font-weight: 600;
+
+    }
+
+    .textcustomer {
+        font-size: 11px;
+        margin: 0px;
+        font-weight: 700;
+    }
+
+    .form_customer {
+        display: block;
+
+        height: 34px;
+        padding: 5px 1px 1px 14px;
+        /* padding: .375rem .75rem; */
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: white;
+        background-clip: padding-box;
+        border: 2px solid;
+        border-bottom: 0px;
+        border-right: 0px;
+        /* border-radius: .25rem; */
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+</style>
+<div class="container-fluid">
+
+
+    <div class="row">
+
+        <div id="customer-order" class="modal fade" role="dialog">
+            <div class="modal-dialog modal-lg">
+
+                <!-- Modal content-->
+                <div class="modal-content p-5">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Modal Header</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <center><img src="{{asset('images/newlogo.jpeg')}}" style="height: 50px;width: 30%">
+                            </center>
+                        </div>
+                        <br>
+                        <div class="row " style="text-align: center">
+                            <div class="col-md-6 col-sm-6 col-xs-6" style="margin-bottom: 0px">
+                                <p style="font-size: 25px;font-weight: bolder;margin-bottom: 10px;">Order #
+
+                                    {{sprintf('%04d',$customer_order->ref_order_id)}}{{'-'}}{{date('Y-m', strtotime($customer_order->job_date))}}
+                                </p>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-6" style="margin-bottom: 10px">
+                                @php
+                                    echo '<img src="data:image/png;base64,' . DNS1D::getBarcodePNG(sprintf("%04d",$customer_order->ref_order_id)."-".date('Y-m', strtotime($customer_order->job_date))  , "C128",1.5,50) . '" alt="barcode"   />';
+                                @endphp
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                <div style="margin: 0px; background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                     class="form-control1"><p class="simplefont">ORDER DATE</p></div>
+                            </div>
+                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-2 col-sm-2 col-xs-2">
+                                <div style="margin: 0px;" class="form-control1"><p
+                                        class="textfont">{{date('d-m-Y', strtotime($customer_order->job_date))}}</p>
+                                </div>
+                            </div>
+
+
+                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-5 col-sm-5 col-xs-5">
+                                <div style="margin: 0px; background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                     class="form-control1"><p class="simplefont">Expected Order Delivery Date</p></div>
+                            </div>
+                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-2 col-sm-2 col-xs-2">
+                                <div style="margin: 0px;" class="form-control-last"><p
+                                        class="textfont">{{date('d-m-Y', strtotime($customer_order->expected_delivery_date))}}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{--                    <h4 class="order_detail">Order Detail</h4>--}}
+                        @php
+                            $num=count($customer_order->order_takingDetail)
+                        @endphp
+                        @foreach($customer_order->order_takingDetail as $key=>$order_detail)
+                            @php
+                                $var = NULL;
+                            $first=json_decode($customer_order->first, true);
+                              if(empty($first)){
+                                  $first=array($var);
+                              }
+
+                            $glass=json_decode($customer_order->glass, true);
+                               if(empty($glass)){
+                                  $glass=array($var);
+                              }                            $pasting=json_decode($customer_order->pasting, true);
+                                   if(empty($pasting)){
+                                  $pasting=array($var);
+                              }
+                            $bossing=array($customer_order->bossing);
+                            $cut=array($customer_order->cut);
+                            $a=array_merge($first,$glass,$pasting,$bossing,$cut);
+                           $a=array_filter($a);
+                           $a=array_values($a);
+
+                           $count1=count($a);
+                           $count2=count($a);
+                           $sku_name=json_decode($customer_order->sku_name, true);
+                              if(empty($sku_name)){
+                                  $sku_name=array();
+                              }
+                           $sku_qty=json_decode($customer_order->sku_qty, true);
+                              if(empty($sku_qty)){
+                                  $sku_qty=array();
+                              }
+
+                            @endphp
+                            {{--                        @dd($count1,$a);--}}
+
+                            {{--                        <div class="row">--}}
+                            {{--                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-6 col-sm-6 col-xs-6"><div style="margin: 0px; background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;" class="form-control1"><p class="simplefont">Expected Order Delivery Date</p></div></div>--}}
+                            {{--                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-6 col-sm-6 col-xs-6"><div style="margin: 0px;" class="form-control-last1"><p class="textfontchk1">{{date('d-m-Y', strtotime($customer_order->expected_delivery_date))}}</p></div></div>--}}
+                            {{--                        </div>--}}
+
+                            <div class="row">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">CUSTOMER NAME</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-9 col-sm-9 col-xs-9">
+                                    <div style="margin: 0px;" class="form-control-last"><p
+                                            class="textfontchk1">{{@$customer_order->customer->company_name}}</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row ">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">JOB NAME</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-9 col-sm-9 col-xs-9">
+                                    <div style="margin: 0px;" class="form-control-last1"><p
+                                            class="textfontchk1">{{$order_detail->job_name}}</p></div>
+                                </div>
+
+                            </div>
+
+                            <div class="row ">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">JOB TYPE</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;" class="form-control1"><p
+                                            class="textfontchk1">{{$order_detail->job_type}}</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">Total Sku</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;" class="form-control-last"><p
+                                            class="textfont">{{array_sum($sku_qty)}}</p></div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">BOARD/PAPER</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;" class="form-control1"><p
+                                            class="textfontchk"> {{@$order_detail->board->name}} {{$order_detail->gram}}</p>
+                                    </div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">PATTERN/FILM</p></div>
+                                </div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;" class="form-control-last"><p
+                                            class="textfontchk">{{@$order_detail->pattern->display_name}}</p></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-10 col-sm-10 col-xs-10"><div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;" class="form-control1"><p class="simplefont">SKU NAME</p></div></div>
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-2 col-sm-2 col-xs-2"><div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;" class="form-control-last"><p class="simplefont">SKU QTY</p></div></div>
+
+                            </div>
+                            @foreach($sku_name as $key=>$name)
+                                <div class="row">
+                                    <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-10 col-sm-10 col-xs-10"><div style="margin: 0px;" class="form-control2"><p class="textfontchk1"  style="@if(strlen($name)>65) font-size: 12px @else font-size: 14px @endif">{{$name}}</p></div></div>
+                                    <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-2 col-sm-2 col-xs-2"><div style="margin: 0px;" class="form-control-last"><p class="textfont">{{$sku_qty[$key]}}</p></div></div>
+
+                                </div>
+                            @endforeach
+
+                            <div class="row">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-3 col-sm-3 col-xs-3">
+                                    <div style="margin: 0px;background-color:  rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                         class="form-control1"><p class="simplefont">Is Bench Mark</p></div>
+                                </div>
+
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-9 col-sm-9 col-xs-9">
+                                    <div style="margin: 0px;" class="form-control-last"><p class="textfont">
+                                            {{@$order_detail->benchMark_sample}}
+                                        </p></div>
+                                </div>
+
+                            </div>
+
+
+
+
+                            <div class="row">
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-12 col-sm-12 col-xs-12">
+                                    <div style="margin: 0px;background-color:black!important;-webkit-print-color-adjust: exact; text-align: center"
+                                         class="form-control-fullcol"><p
+                                            style="color:white!important;-webkit-print-color-adjust: exact;"
+                                            class="simplefont">JOB PROCESSING DATA</p></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+                                @php
+                                    $x=0;
+                                    $end=12;
+                                @endphp
+                                @while($x<$count1)
+                                    <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-1 col-sm-1 col-xs-1">
+                                        <div style="padding: 4px;margin: 0px;background-color:rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                             class="form-control12"><p class="textfontchk12">
+                                                {{$a[$x]}}
+                                                @if($a[$x]=="Panton")
+                                                    ({{$customer_order->color}})
+                                                @endif
+                                            </p></div>
+                                    </div>
+                                    @php
+                                        $x++;
+                                    @endphp
+                                @endwhile
+                                @while($x<$end)
+                                    <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-1 col-sm-1 col-xs-1">
+                                        <div style="margin: 0px;background-color:rgb(240, 240, 240)!important;-webkit-print-color-adjust: exact;"
+                                             class="form-control1"><p class="textfontchk">
+                                            </p></div>
+                                    </div>
+                                    @php
+                                        $x++;
+                                    @endphp
+                                @endwhile
+
+                            </div>
+
+                            <div class="row">
+                                @php
+                                    $x=0;
+                                    $end=12;
+                                @endphp
+                                @while($x<$count1)
+                                    <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-1 col-sm-1 col-xs-1">
+                                        <div style="margin: 0px;" class="form-control1"><input type="checkbox" checked>
+                                            <p class="simplefont">
+                                            </p></div>
+                                    </div>
+
+                                    @php
+                                        $x++;
+                                    @endphp
+                                @endwhile
+                                @while($x<$end)
+                                    <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-1 col-sm-1 col-xs-1">
+                                        <div style="margin: 0px;" class="form-control1"><p class="simplefont">
+                                            </p></div>
+                                    </div>
+
+                                    @php
+                                        $x++;
+                                    @endphp
+                                @endwhile
+
+                            </div>
+
+                            <div class="row">
+
+                                <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-12 col-sm-12 col-xs-12">
+                                    <div style="margin: 0px;background-color:black!important;-webkit-print-color-adjust: exact; text-align: center"
+                                         class="form-control-fullcol"><p
+                                            style="color:white!important;-webkit-print-color-adjust: exact;"
+                                            class="simplefont">Image</p></div>
+                                </div>
+
+                            </div>
+
+                        @endforeach
+                        <div class="row">
+
+                            <div class="form-control-bottom2 form-control">
+
+                                <div class="col-md-2 col-sm-2 col-xs-2"></div>
+                                <div style="padding: 0px;" class="col-md-6 col-sm-6 col-xs-6"><label><img
+                                            style="filter: contrast(100%);width: 80%"
+                                            src="{{asset('storage/'.@$customer_order->usOrderImg->name)}}"></label></div>
+                                @php
+                                    $as=json_decode($customer_order->dimension);
+                                    $alphabet=json_decode($customer_order->usOrderImg->dimension_name);
+
+                                @endphp
+
+                                {{--                            @dd($as)--}}
+                                <div class="col-md-4 col-sm-4 col-xs-4 ">
+                                    @foreach ($as as $key=>$dem)
+                                        <div class="input-group mb-4"><input type="hidden" class="convert_unit_check" value="0">
+                                            <label class="text-uppercase">Dimension {{$alphabet[$key]}} : {{$dem}}   </label> mm
+                                            {{--                                    <input type="number" name="dimension[]" class="form-control m-input" value="{{$dem}}" readonly autocomplete="off">--}}
+                                        </div>
+                                    @endforeach
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div style="padding: 0px ;margin-bottom: 0px;" class="col-md-12 col-sm-12 col-xs-12">
+                                <div style="margin: 0px;background-color:black!important;-webkit-print-color-adjust: exact; text-align: center"
+                                     class="form-control-fullcol"><p
+                                        style="color:white!important;-webkit-print-color-adjust: exact;"
+                                        class="simplefont">Any Special Requirement</p></div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div style="padding: 0px ;margin-bottom: 0px" class="col-md-12 col-sm-12 col-xs-12"><textarea
+                                    class="form-control-bottom form-control"
+                                    rows="3">{{$customer_order->special_requirement}}</textarea></div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        {{--                    @dd($customer_order);--}}
+
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function(){
+        $('#customer-order').modal('show');
+    })
+</script>
+
+</body>
+</html>
+
+
+
+
+{{-- Single delete modal --}}
+
+
+

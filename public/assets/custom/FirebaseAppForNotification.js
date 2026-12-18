@@ -1,0 +1,1 @@
+firebase.initializeApp(window.firebaseConfigForNotification);

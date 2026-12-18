@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0px;
+        margin: 0px;
+      }
+      body {
+        width: 100vw !important;
+        overflow: hidden !important;
+        font-family: 'Poppins';
+      }
+
+      .main video {
+        min-height: 100vh !important;
+        width: 100%;
+      }
+
+      .main video::-webkit-media-controls {
+        display: none;
+      }
+
+      /* Could Use these as well for Individual Controls */
+      .main video::-webkit-media-controls-play-button {
+      }
+
+      .main video::-webkit-media-controls-volume-slider {
+      }
+
+      .main video::-webkit-media-controls-mute-button {
+      }
+
+      .main video::-webkit-media-controls-timeline {
+      }
+
+      .main video::-webkit-media-controls-current-time-display {
+      }
+      .main-form {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding: 50px;
+        /* Set background color to white with no repeating pattern, positioned at the top-left corner */
+        background: rgba(255, 255, 255, 0.03);
+
+        /* Apply a border radius of 38px to create rounded corners */
+        border-radius: 38px;
+
+        /* Set opacity to 1, making the element fully opaque */
+        opacity: 1;
+
+        /* Apply a backdrop filter to create a blur effect with a radius of 15px */
+        backdrop-filter: blur(15px);
+
+        /* Apply a backdrop filter for webkit-based browsers */
+        width: 546px;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .form-data {
+        text-align: center;
+      }
+      .form-data span {
+        color: #ffffff;
+        text-align: center;
+      }
+      .form-data h2 {
+        padding-bottom: 10px;
+        color: #ffffff;
+      }
+      .form-data p {
+        padding-bottom: 50px;
+        color: #ffffff;
+      }
+      .input_fields {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        align-items: center;
+      }
+      .input_fields input {
+        width: -webkit-fill-available;
+        outline: none;
+        border: 1px solid #ffffff;
+        border-radius: 15px;
+        color: #ffffff;
+        /* height: 50px; */
+        padding-top: 35px;
+        padding-bottom: 15px;
+        padding-left: 70px;
+        background-color: transparent;
+      }
+      .logo {
+        display: flex;
+        justify-content: center;
+      }
+      .submit_fields {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .submit_fields button {
+        background: #ffffff 0% 0% no-repeat padding-box;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        width: 100%;
+        height: 61px;
+        cursor: pointer;
+        border: none;
+        outline: none;
+        margin-top: 40px;
+      }
+      .logo_fields {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 50px;
+      }
+      .logo_fields .logo {
+      }
+      .lock-icon {
+        position: absolute;
+        left: 15px;
+        height: 50px;
+        top: 24px;
+      }
+      .border-line {
+        position: absolute;
+        left: 50px;
+        height: 50px;
+        top: 19px;
+        background-color: white;
+        width: 1px;
+        height: 30px;
+      }
+      .right-icon {
+        position: absolute;
+        right: 15px;
+        height: 50px;
+        top: 24px;
+      }
+      .label-field {
+        position: absolute;
+        left: 70px;
+        font-size: 13px;
+        height: 20px;
+        top: 10px;
+      }
+      /* add this to your :root variables */
+.checkbox {
+    margin-right: auto;
+    padding-top: 15px;
+  /* --light: rgba(207, 205, 205, 0.425); */
+  --primary-color: #ffffff;
+  
+  --duration: 0.3s;
+  --ease: ease-in-out;
+}
+
+/* hide checkbox */
+.checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.checkbox label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+}
+
+.checkbox label span {
+  margin-left: 8px;
+}
+
+.checkbox svg {
+    border: 1px solid white;
+  height: 15px;
+  width: 15px;
+}
+
+/* svg rectangle property */
+.checkbox svg > rect {
+  fill: var(--light);
+  stroke: white;
+  /* responsive values */
+  stroke-dasharray: 400%;
+  stroke-dashoffset: 400%;
+  transition: var(--duration) stroke-dashoffset var(--ease);
+}
+
+/* svg check property */
+.checkbox svg path {
+  stroke: var(--primary-color);
+  /* responsive values */
+  stroke-dasharray: 100%;
+  stroke-dashoffset: 100%;
+  transition: var(--duration) stroke-dashoffset var(--ease);
+}
+
+.checkbox input[type="checkbox"]:checked + label svg > rect,
+  .checkbox input[type="checkbox"]:checked + label svg path {
+  stroke-dashoffset: 0;
+}
+.checkbox span {
+    color: #ffffff;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <video autoplay loop muted>
+        <source src="assets/vid.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="main-form">
+        <form class="form-data">
+            <div class="logo_fields">
+              <img class="logo" src="assets/logo.png" alt="" />
+            </div>
+          <h2>Welcome to Print247</h2>
+          <p>Ascend to Excellence in Enterprise Managment!</p>
+          <div class="input_fields">
+            <input type="text" name="firstname" required />
+            <!-- <img src="assets/icons/Group 13.svg" alt="">
+            <img src="assets/icons/accept.svg" alt=""> -->
+            <div class="lock-icon">
+                <img src="assets/icons/Group 3.svg" alt="">
+            </div>
+            <div class="right-icon">
+                <img src="assets/icons/Group 3.svg" alt="">
+            </div>
+            <div class="label-field">
+                <span>Email</span>
+            </div>
+            <div class="border-line">
+            </div>
+            <!-- <img src="assets/icons/Group 6.svg" alt="">
+            <img src="assets/icons/Group 8.svg" alt="">
+            <img src="assets/icons/Path 3.png" alt="">
+            <img src="assets/icons/Path 3.svg" alt=""> -->
+          </div>
+          <br />
+          <div class="input_fields">
+            <input type="text" name="firstname" required />
+            <!-- <img src="assets/icons/Group 13.svg" alt="">
+            <img src="assets/icons/accept.svg" alt=""> -->
+            <div class="lock-icon">
+                <img src="assets/icons/Group 6.svg" alt="">
+            </div>
+            <div class="right-icon">
+                <img src="assets/icons/Group 8.svg" alt="">
+            </div>
+            <div class="label-field">
+                <span>Password</span>
+            </div>
+            <div class="border-line">
+            </div>
+            <div class="checkbox">
+                <input id="form-checkbox-1" name="checkbox" type="checkbox">
+                <label for="form-checkbox-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200">
+                    <mask fill="white" id="checkbox-mask"><rect height="200" width="200"></rect></mask>
+                    <rect mask="url(#checkbox-mask)" stroke-width="40" height="200" width="200"></rect>
+                    <path stroke-width="15" d="M52 111.018L76.9867 136L149 64"></path>
+                  </svg>
+                  <span>Remember me</span>
+                </label>
+              </div>
+              
+          </div>
+          <br />
+          <div class="submit_fields">
+            <button type="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

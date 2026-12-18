@@ -1,0 +1,17 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
+
+
+class FinishingAttribute extends Model implements Auditable
+{
+    use \OwenIt\Auditing\Auditable;
+
+    public function options()
+    {
+        return $this->hasMany(FinishingOption::class, 'finishing_attribute');
+    }
+}

@@ -1,0 +1,180 @@
+.ribbon-parent {
+    position: relative;
+    min-height: 75px;
+    min-width: 100px;
+    /*border: 1px solid #BBB;*/
+    /*background: #EEE;*/
+}
+.ribbon_A {
+    position: absolute;
+    left: -5px; 
+    top: -5px;
+    z-index: 10;
+    overflow: hidden;
+    width: 75px; 
+    height: 75px;
+    text-align: right;
+}
+
+/* First ribbon position */
+.ribbon_A {
+    left: -5px;
+    top: -5px;
+    z-index: 10;
+}
+
+/* Offset subsequent ribbons using sibling combinator */
+.ribbon_A ~ .ribbon_A {
+    left: 15px;
+    top: 8px;
+    z-index: 9;
+}
+.ribbon_A ~ .ribbon_A ~ .ribbon_A {
+    left: 35px;
+    top: 21px;
+    z-index: 8;
+}
+.ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A {
+    left: 55px;
+    top: 34px;
+    z-index: 7;
+}
+.ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A {
+    left: 75px;
+    top: 47px;
+    z-index: 6;
+}
+.ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A {
+    left: 95px;
+    top: 60px;
+    z-index: 5;
+}
+.ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A {
+    left: 115px;
+    top: 73px;
+    z-index: 4;
+}
+.ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A ~ .ribbon_A {
+    left: 135px;
+    top: 86px;
+    z-index: 3;
+}
+
+.ribbon_A span {
+    font-size: 10px;
+    font-weight: bold;
+    color: #FFF;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 20px;
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    width: 100px;
+    display: block;
+    background: #79A70A;
+    background: linear-gradient(#9BC90D 0%, #79A70A 100%);
+    box-shadow: 0 3px 10px -5px rgba(0, 0, 0, 1);
+    position: absolute;
+    top: 19px; 
+    left: -21px;
+}
+.ribbon_A span::before {
+    content: "";
+    position: absolute; 
+    left: 0px; 
+    top: 100%;
+    z-index: -1;
+    border-left: 3px solid #79A70A;
+    border-right: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-top: 3px solid #79A70A;
+}
+.ribbon_A span::after {
+    content: "";
+    position: absolute; 
+    right: 0px; 
+    top: 100%;
+    z-index: -1;
+    border-left: 3px solid transparent;
+    border-right: 3px solid #79A70A;
+    border-bottom: 3px solid transparent;
+    border-top: 3px solid #79A70A;
+}
+
+/* Tag-specific background colors */
+.ribbon_A.ribbon-ecommerce span {
+    background: #3498db;
+    background: linear-gradient(#5dade2 0%, #3498db 100%);
+}
+.ribbon_A.ribbon-ecommerce span::before,
+.ribbon_A.ribbon-ecommerce span::after {
+    border-left-color: #3498db;
+    border-right-color: #3498db;
+    border-top-color: #3498db;
+}
+
+.ribbon_A.ribbon-tradeshow span {
+    background: #e74c3c;
+    background: linear-gradient(#ec7063 0%, #e74c3c 100%);
+}
+.ribbon_A.ribbon-tradeshow span::before,
+.ribbon_A.ribbon-tradeshow span::after {
+    border-left-color: #e74c3c;
+    border-right-color: #e74c3c;
+    border-top-color: #e74c3c;
+}
+
+.ribbon_A.ribbon-revive-customer span {
+    background: #9b59b6;
+    background: linear-gradient(#bb8fce 0%, #9b59b6 100%);
+}
+.ribbon_A.ribbon-revive-customer span::before,
+.ribbon_A.ribbon-revive-customer span::after {
+    border-left-color: #9b59b6;
+    border-right-color: #9b59b6;
+    border-top-color: #9b59b6;
+}
+
+.ribbon_A.ribbon-reprint span {
+    background: #79A70A;
+    background: linear-gradient(#9BC90D 0%, #79A70A 100%);
+}
+.ribbon_A.ribbon-reprint span::before,
+.ribbon_A.ribbon-reprint span::after {
+    border-left-color: #79A70A;
+    border-right-color: #79A70A;
+    border-top-color: #79A70A;
+}
+
+.ribbon_A.ribbon-canada span {
+    background: #2ecc71;
+    background: linear-gradient(#58d68d 0%, #2ecc71 100%);
+}
+.ribbon_A.ribbon-canada span::before,
+.ribbon_A.ribbon-canada span::after {
+    border-left-color: #2ecc71;
+    border-right-color: #2ecc71;
+    border-top-color: #2ecc71;
+}
+
+.ribbon_A.ribbon-colorwing span {
+    background: #1abc9c;
+    background: linear-gradient(#48c9b0 0%, #1abc9c 100%);
+}
+.ribbon_A.ribbon-colorwing span::before,
+.ribbon_A.ribbon-colorwing span::after {
+    border-left-color: #1abc9c;
+    border-right-color: #1abc9c;
+    border-top-color: #1abc9c;
+}
+
+.ribbon_A.ribbon-quote-change span {
+    background: #e67e22;
+    background: linear-gradient(#f0a14a 0%, #e67e22 100%);
+}
+.ribbon_A.ribbon-quote-change span::before,
+.ribbon_A.ribbon-quote-change span::after {
+    border-left-color: #e67e22;
+    border-right-color: #e67e22;
+    border-top-color: #e67e22;
+}

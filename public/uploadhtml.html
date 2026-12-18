@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload File with Progress Bar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        #progressContainer {
+            margin-bottom: 20px;
+        }
+
+        #message {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="mt-4">Upload File with Progress Bar</h1>
+    <form id="uploadForm" enctype="multipart/form-data" class="mt-4">
+        <div class="form-group">
+            <label for="fileInput">Select File:</label>
+            <input type="file" class="form-control-file" id="fileInput" accept=".pdf,.zip">
+        </div>
+        <div class="form-group">
+<!--            <label for="workOrderNumber">Work Order Number:</label>-->
+            <input type="hidden" class="form-control" id="workOrderNumber" placeholder="Work Order Number" required>
+        </div>
+        <button type="submit" id="uploadbtn" class="btn btn-primary">Upload</button>
+    </form>
+    <div id="progressContainer">
+        <div class="progress">
+            <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div id="progressText" class="text-center mt-2">0%</div>
+    </div>
+    <div id="message" class="text-center"></div>
+    <div id="downloadLink" class="text-center"></div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+
+
+    $(document).ready(function() {
+        const uploadForm = $('#uploadForm');
+        const fileInput = $('#fileInput');
+        const workOrderNumberInput = $('#workOrderNumber');
+        const progressBar = $('#progressBar');
+        const progressText = $('#progressText');
+        const message = $('#message');
+        const downloadLink = $('#downloadLink');
+
+        var params = new URLSearchParams(window.location.search);
+        var paramValue = params.get('id');
+        workOrderNumberInput.val(paramValue);
+
+        uploadForm.on('submit', function(e) {
+            e.preventDefault();
+
+            const file = fileInput[0].files[0];
+            const workOrderNumber = workOrderNumberInput.val();
+
+            if (file && workOrderNumber) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('workOrderNumber', workOrderNumber);
+
+                $.ajax({
+                    url: 'https://pos.biztekapps.com:8080/dataup/upload.php',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    xhr: function() {
+                        const xhr = new window.XMLHttpRequest();
+                        xhr.upload.onprogress = function(e) {
+                            if (e.lengthComputable) {
+                                const progress = Math.round((e.loaded / e.total) * 100);
+                                progressBar.width(progress + '%').attr('aria-valuenow', progress);
+                                progressText.text(progress + '%');
+                            }
+                        };
+                        return xhr;
+                    },
+                    success: function(response) {
+                        progressBar.width('0%').attr('aria-valuenow', 0);
+                        progressText.text('0%');
+                        message.text('File uploaded successfully!');
+                        downloadLink.html(`<a href="${response}" target="_blank">Download</a>`);
+                    },
+                    error: function(xhr) {
+                        progressBar.width('0%').attr('aria-valuenow', 0);
+                        progressText.text('0%');
+                        message.text('Failed to upload file.');
+                        downloadLink.empty();
+                    }
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+@php
+    $enable=0;
+@endphp
+@extends('voyager::master')
+@if(checkUserRoles("admin","weight_calculate"))
+    @section('css')
+        <style>
+            .color {
+                color: red;
+            }
+
+            output {
+                width: 100%;
+                height: 34px;
+                padding: 6px 12px;
+                border: 1px solid;
+                border-radius: 4px;
+            }
+
+            label2 {
+                color: black;
+            }
+
+            .chk {
+                width: 12%;
+            }
+
+            .panel-body .select2-selection {
+                border: 1px solid black;
+                background: #F7F7F9;
+            }
+
+            .form-control {
+                color: #76838f;
+                background-color: #fff;
+                background-image: none;
+                border: 1px solid black;
+                border-radius: 0px;
+            }
+
+            .btn_set {
+                margin-top: 25%;
+                font-size: 12px;
+                padding: 6px 7px 6px 7px;
+            }
+
+            #errmsg {
+                color: red;
+                position: absolute;
+            }
+
+            input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            .input[type="number"] {
+                -moz-appearance: textfield;
+            }
+
+            .qtyss {
+                color: green;
+            }
+
+            .font-weight-bold {
+                font-weight: 500 !important;
+                display: block;
+                /* font-size: 14px; */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .check_img > ul {
+                list-style-type: none;
+            }
+
+            .check_img > ul > li {
+                display: inline-block;
+            }
+
+            .check_img > ul > li > input[type="radio"][id^="cb"] {
+            }
+
+            .check_img > ul > li > label2 {
+                border: 1px solid #fff;
+                padding: 8px;
+                display: block;
+                position: relative;
+                margin: 5px 20px;
+                cursor: pointer;
+            }
+
+            label2:before {
+                background-color: white;
+                color: white;
+                content: " ";
+                display: block;
+                border-radius: 50%;
+                border: 1px solid grey;
+                position: absolute;
+                top: -5px;
+                left: -5px;
+                width: 25px;
+                height: 25px;
+                text-align: center;
+                line-height: 28px;
+                transition-duration: 0.4s;
+                transform: scale(0);
+            }
+
+            label2 img {
+                height: 125px;
+                width: 175px;
+                transition-duration: 0.2s;
+                transform-origin: 50% 50%;
+            }
+
+            :checked + label2 {
+                border-color: #ddd;
+            }
+
+            :checked + label2:before {
+                content: "✓";
+                background-color: green;
+                transform: scale(1);
+            }
+
+            :checked + label2 img {
+                transform: scale(0.9);
+                box-shadow: 0 0 5px #333;
+                z-index: -1;
+            }
+
+            .pms_input {
+                width: 75%;
+                display: inline;
+                height: 28px;
+                border-radius: 5px;
+            }
+
+            .pms_chk {
+                width: 12%;
+                display: inline;
+            }
+
+            .select2-container--default .select2-results__option[aria-disabled=true] {
+                color: white;
+                background-color: #ccc;
+            }
+
+            .table {
+                width: 100%;
+                max-width: 100%;
+                margin-bottom: 0px;
+            }
+
+            .row {
+                margin-right: 0px;
+                margin-left: 0px;
+            }
+
+            .row > [class*=col-] {
+                margin-bottom: 0px;
+            }
+
+            .color {
+                color: red;
+            }
+
+            output {
+                width: 100%;
+                height: 34px;
+                padding: 6px 12px;
+                border: 1px solid;
+                border-radius: 4px;
+            }
+
+            label2 {
+                color: black;
+            }
+
+            .chk {
+                width: 12%;
+                font-size: 9px;
+            }
+
+            .panel-body .select2-selection {
+                border: 1px solid black;
+            }
+
+            .form-control {
+                color: #76838f;
+                background-color: #fff;
+                background-image: none;
+                border: 1px solid black;
+                border-radius: 0px;
+            }
+
+            .btn_set {
+                margin-top: 25%;
+                font-size: 12px;
+                padding: 6px 7px 6px 7px;
+            }
+
+            #errmsg {
+                color: red;
+                position: absolute;
+            }
+
+            input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            input[type="number"] {
+                -moz-appearance: textfield;
+            }
+
+            .qtyss {
+                color: green;
+            }
+
+            .table-striped {
+                background: #f7f7f7 !important;
+            }
+
+            .color {
+                color: red;
+            }
+
+            output {
+                width: 100%;
+                height: 34px;
+                padding: 6px 12px;
+                border: 1px solid;
+                border-radius: 4px;
+            }
+
+            label2 {
+                color: black;
+            }
+
+            .chk {
+                width: 12%;
+                font-size: 9px;
+            }
+
+            .panel-body .select2-selection {
+                border: 1px solid black;
+
+            }
+
+            .form-control {
+                color: #76838f;
+                background-color: #fff;
+                background-image: none;
+                border: 1px solid black;
+                border-radius: 0px;
+            }
+
+            .btn_set {
+                margin-top: 25%;
+                font-size: 12px;
+                padding: 6px 7px 6px 7px;
+            }
+
+            #errmsg {
+                color: red;
+                position: absolute;
+            }
+
+            input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            input[type="number"] {
+                -moz-appearance: textfield;
+            }
+
+            .qtyss {
+                color: green;
+            }
+
+            .table-striped {
+                background: #f7f7f7 !important;
+            }
+
+            .selected-checkbox {
+                /*background-color: yellow !important;*/
+                /*opacity: 0.5;*/
+                color: #0400ff !important;
+                font-weight: bolder !important;
+            }
+
+            /*.col-md-1 {*/
+            /*    width: 12%;*/
+            /*}*/
+        </style>
+        <style>
+            .form-control {
+                background-color: #F7F7F9 !important;
+            }
+
+            .select2 {
+                background-color: #F7F7F9 !important;
+            }
+
+            td {
+                background: #F7F7F9 !important;
+            }
+        </style>
+    @stop
+    @section('page_header')
+        <p class="page-title">
+            <i class=""></i>
+            Add Weight
+        </p>
+    @stop
+
+    @section('content')
+        @include('vendor.voyager.us_customer_order_leatest.head')
+        <div class="page-content edit-add container-fluid">
+            <div class="row">
+                <div class="col-md-1"></div>
+                <div class="col-md-10">
+
+                    <div class="panel panel-bordered">
+                        <form action="{{url('admin/us-customer-order-latests/'.$order_taking->id.'/update-weight')}}" method="POST"
+                              enctype="multipart/form-data">
+                            {{ csrf_field() }}
+                            {{ method_field('put') }}
+                            <div class="panel-body " id="main_body" style="
+    background-color: #F7F7F9;
+">
+                                <div class="MuiBox-root css-0">
+                                    <div class="MuiGrid-root css-1hp6q6g-MuiGrid-root">
+                                        <div
+                                            class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 css-13i4rnv-MuiGrid-root">
+                                            <div
+                                                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                                                <div><h3
+                                                        class="MuiTypography-root MuiTypography-h4 css-168jlij-MuiTypography-root">
+                                                        Add Weight</h3><h4
+                                                        class="MuiTypography-root MuiTypography-subtitle1 css-1ivw4cf-MuiTypography-root"
+                                                        style="height:0px"></h4></div>
+                                                <img src="/img/qr.png" alt="QR code"
+                                                     style="margin-left:1rem;height:80px"></div>
+                                        </div>
+                                    </div>
+                                    <hr class="MuiDivider-root MuiDivider-fullWidth css-15enno9-MuiDivider-root">
+                                </div>
+                                @include('vendor.voyager.us_customer_order_leatest.company_detail')
+                                <table class="table table-striped fulltable" id="myTable">
+                                    <thead>
+
+                                    </thead>
+                                    <tbody id="acc_table">
+
+                                    @foreach(($order_taking->order_Detail) as $key11=>$order_detail)
+                                        <tr class="count" data="{{$key11}}" id="{{$order_detail->id}}">
+                                            <td>
+                                                <div class="MuiBox-root css-1opm0co"
+                                                     style="margin: 40px 0px; cursor: pointer; padding-left: 50px; background-color: rgb(222, 222, 222);">
+                                                    <div class="MuiBox-root css-70qvj9" style="height: 50px;">
+                                                        <h5 style="font-size: 23px; padding: 10px; margin-left: -39px;">
+                                                            Projects {{$key11+1}}</h5></div>
+
+                                                </div>
+                                                @php
+                                                    $response=$order_detail->sinalite_detail;
+                                                @endphp
+                                                @include('vendor.voyager.us_customer_order_leatest.query.viewcontent')
+                                                @include('vendor.voyager.us_customer_order_leatest.query.editsku')
+                                                @include('vendor.voyager.us_customer_order_leatest.query.edit_processing')
+@php
+    $enable=1;
+@endphp
+
+                                                @include('vendor.voyager.us_customer_order_leatest.create.add_weight')
+                                                @php
+                                                    $enable=0;
+                                                @endphp
+                                            </td>
+                                        </tr>
+
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                                <div class="col-md-12">
+                                    <button type="submit" class="btn btn-primary save">{{ "Update" }}</button>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="sku" class="hidden">
+            @include('vendor.voyager.us_customer_order_leatest.sku')
+        </div>
+    @stop
+@else
+    @include('vendor.voyager.errors.authenticate_error')
+
+@endif
+@section('javascript')
+    <script>
+
+        $(document).ready(function () {
+            var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(function (checkbox) {
+                if (checkbox.checked) {
+                    console.log('ok');
+
+                    var label = checkbox.closest('label');
+                    if (label) {
+                        label.classList.add('selected-checkbox');
+                    }
+                }
+            });
+        });
+    </script>
+@stop

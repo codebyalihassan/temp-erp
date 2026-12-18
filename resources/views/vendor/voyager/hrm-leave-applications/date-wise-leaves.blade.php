@@ -1,0 +1,83 @@
+@extends('voyager::master')
+@php  $customerset=new App\HrmLeaveApplication(); @endphp
+@can('browse',$customerset)
+@section('page_header')
+    <div class="container-fluid">
+        <div class="row" style="padding-bottom: 0px">
+            <div class="col-md-6" style="margin-bottom: 0px">
+                <p class="page-title">
+                    <i class="voyager-people"></i>
+                    Hrm Leave Application
+                </p>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 0px">
+                @if ($message = Session::get('info'))
+                    <div class="alert alert-success alert-block" style="opacity: 0.7">
+                        <button type="button" class="close" style="right: -19px;top: -16px;" data-dismiss="alert">×</button>
+                        <strong>{{ $message }}</strong>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+@stop
+
+@section('content')
+    <div class="page-content browse container-fluid">
+        <div class="row" >
+            <div class="col-md-12">
+                <div class="panel panel-bordered">
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table id="example" class="table table-hover"  >
+                                <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Employee</th>
+{{--                                    <th class="actions text-right">{{ __('voyager::generic.actions') }}</th>--}}
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @if(count($result)>0)
+                                    @foreach($result as $key => $val)
+                                        <tr id="myTable">
+                                            <td>{{$key}}</td>
+                                            <td>{{is_array($val) ? implode(", ",$val) : $val}}</td>
+{{--                                            <td>Employee</td>--}}
+{{--                                            <td class="no-sort no-click text-right" id="bread-actions">--}}
+{{--                                                <div class="btn-toolbar">--}}
+{{--                                                    <a href='{{url("admin/customer-products/{$leave->id}/edit")}}' class="btn btn-primary pull-right des" style="text-decoration: none; font-size: 12px;padding: 5px 7px">--}}
+{{--                                                        <i class="voyager-edit"></i> <span>Edit</span>--}}
+{{--                                                    </a>--}}
+{{--                                                </div>--}}
+{{--                                            </td>--}}
+                                        </tr>
+                                    @endforeach
+                                @endif
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@stop
+@else
+    @include('vendor.voyager.errors.authenticate_error')
+@endcan
+@section('javascript')
+    <script>
+        $(document).ready(function() {
+            $('#example').DataTable( {
+                "order": false,
+                // "order": [[ 1, "desc" ]],
+                "pageLength": 25
+                // "order": [[ 1, "asc" ]]
+            } );
+        } );
+    </script>
+
+
+
+@stop

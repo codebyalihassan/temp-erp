@@ -1,0 +1,38 @@
+@page { size: 400mm 566mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; font-family: Arial, Helvetica, sans-serif; color: #212529; }
+.sheet { display: flex; width: 100%; height: 100vh; }
+.spec-panel { flex: 0 0 300px; width: 300px; height: 100vh; overflow-y: auto; padding: 22px 14px 18px; background: #fff; }
+.brand { text-align: center; margin: 3px auto 13px; }
+.brand img { max-width: 205px; max-height: 68px; object-fit: contain; }
+h1 { font-size: 22px; line-height: 1.2; font-weight: 500; text-align: center; margin: 0 0 12px; }
+.spec-list, .check-list { list-style: none; padding: 0; margin: 0 0 16px 16px; }
+.spec-list li, .check-list li { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.spec-list strong, .check-list strong { font-weight: 700; }
+.approval-note { font-size: 10px; line-height: 1.35; text-align: justify; margin: 13px 0 15px 16px; }
+.check-list { margin-bottom: 20px; }
+.check-list li { display: flex; justify-content: space-between; gap: 5px; }
+.tick { color: #148a39; font-size: 15px; font-weight: bold; }
+.revision, .pdf-acknowledgement { font-size: 10px; margin-left: 16px; }
+.pdf-acknowledgement { line-height: 1.4; margin-top: 15px; }
+.notice { margin: 8px 0 10px 16px; padding: 7px; color: #714a00; background: #fff5da; font-size: 11px; }
+.notice.success { color: #116531; background: #e7f5ec; }
+.actions { display: flex; flex-direction: column; gap: 7px; margin: 12px 0 0 16px; }
+.actions button, .dialog-actions button { border: 0; border-radius: 4px; color: #fff; background: #1876af; padding: 9px; cursor: pointer; font-weight: 700; }
+.actions button:nth-child(2) { background: #666; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.artwork-view { flex: 1; min-width: 0; height: 100vh; background: #e8e8e8; }
+#artwork-fallback { border: 0; width: 100%; height: 100%; }
+.artwork-page { width: 100%; text-align: center; page-break-inside: avoid; break-inside: avoid; }
+.artwork-page img { display: block; width: 100%; max-width: 100%; max-height: 560mm; height: auto; margin: 0 auto; object-fit: contain; }
+dialog { border: 1px solid #ddd; border-radius: 8px; width: min(440px, 95vw); box-shadow: 0 8px 28px #0004; }
+dialog::backdrop { background: #0008; }
+dialog h2 { margin: 0 0 12px; }
+dialog label { display: block; margin: 12px 0; font-size: 14px; }
+dialog input:not([type=checkbox]), dialog textarea, dialog select { display: block; width: 100%; margin-top: 5px; padding: 8px; }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.dialog-actions button:first-child { background: #666; }
+.is-agreement .sheet { height: 566mm; min-height: 566mm; align-items: stretch; break-after: page; page-break-after: always; }
+.is-agreement .spec-panel { height: auto; overflow: visible; }
+.is-agreement .artwork-view { height: 566mm; background: #fff; }
+@media screen and (max-width: 760px) { .sheet { flex-direction: column; height: auto; } .spec-panel { width: 100%; height: auto; flex: auto; } .artwork-view { width: 100%; height: 75vh; flex: auto; } }

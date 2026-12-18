@@ -1,0 +1,97 @@
+/node_modules
+.env.backup
+.phpunit.result.cache
+/.env
+
+# Ignore storage directory
+/storage
+
+# Ignore database configuration file
+/database/*.sqlite
+
+# Ignore IDE / editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+mobile-price-calculator
+/mobile-price-calculator
+
+# Ignore compiled files
+/public/css/*.css
+/public/js/*.js
+!/public/css/artwork-proof-v5.css
+!/public/js/artwork-proof-v5.js
+!/public/css/artwork-proof-v4.css
+!/public/js/artwork-proof-v4.js
+/public/mix-manifest.json
+/public/webmix.json
+
+# Ignore logs and temporary files
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/testing/
+/storage/framework/views/
+/storage/app/*.log
+*.log
+
+# Ignore generated files and directories
+/public/storage
+/public/hot
+/storage/*.key
+/storage/*.zip
+
+# Ignore Homestead
+Homestead.yaml
+Homestead.json
+
+# Ignore PHPStorm meta data
+.phpstorm.meta.php
+_ide_helper.php
+_ide_helper_models.php
+.phpactor.json
+
+# Ignore npm / yarn
+package-lock.json
+npm-debug.log
+yarn-error.log
+.yarn/*
+
+# Ignore test results / cache
+/phpunit.xml
+.phpunit.cache/
+/tests/*
+!/tests/Feature/
+!/tests/Feature/ArtworkApprovalV5InfrastructureTest.php
+erp_print247.zip
+
+/vendor
+composer.lock
+storage/
+
+# Backups / local lock copies / OS junk
+*.bak
+*.orig
+*.old
+*.tmp
+composer.lock.*.bak
+composer.lock.*.old
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Ignore everything in public/xml/
+public/xml
+
+# But do not ignore XML files
+!public/xml/*.xml
+
+# Local project docs
+/docs
+public/quote2-check.html
